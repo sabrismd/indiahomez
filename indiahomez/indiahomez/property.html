@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Details — IndiaHomez</title>
+<meta name="description" content="View detailed information on verified residential properties listed on IndiaHomez.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="header-mount"></div>
+
+<!-- Detail content injected by JS -->
+<div class="container">
+  <div class="detail-wrap" id="detailWrap">
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- Related CTA -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="bg"></div>
+      <div class="cta-band-inner">
+        <div>
+          <h2>More properties like this</h2>
+          <p>Explore a wider range of premium verified listings across India's prime locations.</p>
+        </div>
+        <a href="listings.html" class="btn btn-accent btn-lg">Browse All Properties</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+<script src="js/app.js"></script>
+<script>
+  document.getElementById('header-mount').innerHTML = renderHeader('Properties');
+  document.getElementById('footer-mount').innerHTML = renderFooter();
+</script>
+</body>
+</html>
