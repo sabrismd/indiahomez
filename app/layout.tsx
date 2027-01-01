@@ -8,6 +8,9 @@ import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Cursor from "@/components/ui/Cursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import Preloader from "@/components/ui/Preloader";
+import Concierge from "@/components/ai/Concierge";
+import { AuthProvider } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -51,13 +54,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="noise-overlay">
         <Theme theme={themes[defaultThemeSlug]}>
-          <SmoothScroll>
-            <ScrollProgress />
-            <Header />
-            <main>{children}</main>
-            <Footer />
-          </SmoothScroll>
-          <Cursor />
+          <AuthProvider>
+            <Preloader />
+            <SmoothScroll>
+              <ScrollProgress />
+              <Header />
+              <main>{children}</main>
+              <Footer />
+            </SmoothScroll>
+            <Concierge />
+            <Cursor />
+          </AuthProvider>
         </Theme>
       </body>
     </html>

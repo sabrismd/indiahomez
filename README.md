@@ -39,12 +39,22 @@ and `public/.nojekyll` keeps GitHub Pages from running Jekyll.
 ## Brand
 
 - Owner: **Abdul**
-- Office: **Chennai, India**
-- Phone: **+91 98844 31911**
-- Email: **hello@indiahomez.com**
+- Office: **#5/9B, Micheal Garden, Ramapuram, Chennai – 600 089** (LM: Behind MGR Garden)
+- Phone / WhatsApp: **+91 96000 82706**
+- Email: **sales.indiahomez@gmail.com**
+- Instagram: [@indiahomez.com_chennai](https://www.instagram.com/indiahomez.com_chennai)
 
 Contact details live in `lib/site.ts` and flow through the header, footer and contact page.
 Property data lives in `lib/properties.ts`.
+
+## B2B platform (ready for launch)
+
+- `/partner` — partner landing for builders, agents and channel partners
+- `/signup?role=builder|agent|seller|buyer` — role-based registration
+- `/login` + `/dashboard` — account workspace (demo mode until a backend is connected)
+- `lib/api.ts` — API layer: set `NEXT_PUBLIC_API_BASE_URL` to a Hasura/REST backend
+  (e.g. Neon Postgres) exposing `/auth/*`, `/listings`, `/enquiries` and the UI
+  switches from demo mode to live accounts automatically. See comments in that file.
 
 ## Notes
 

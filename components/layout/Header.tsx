@@ -5,14 +5,16 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, LogOut, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
+import { useAuth } from "@/lib/auth";
 import Magnetic from "@/components/ui/Magnetic";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/properties", label: "Properties" },
+  { href: "/partner", label: "For Business" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -21,6 +23,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function Header() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -50,7 +53,7 @@ export default function Header() {
     >
       <div className="container-x flex h-[74px] items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label="IndiaHomez home" onClick={() => setOpen(false)}>
-          <Image src={`${SITE.basePath}/images/logo.png`} alt="IndiaHomez" width={1307} height={300} priority className="h-9 w-auto md:h-10" />
+          <Image src={`${SITE.basePath}/images/logo-horizontal.png`} alt="IndiaHomez" width={1467} height={333} priority className="h-10 w-auto md:h-11" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -61,12 +64,36 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Magnetic>
-            <Link href="/contact" className="btn btn-accent !px-6 !py-2.5 !text-[13px]">
-              Add Listing <ArrowRight size={15} />
-            </Link>
-          </Magnetic>
+        <div className="hidden items-center gap-2 lg:flex">
+          {user ? (
+            <>
+              <Link href="/dashboard" className="nav-link" aria-current={undefined}>
+                Dashboard
+              </Link>
+              <span className="flex items-center gap-2 rounded-full bg-navy-050 py-1.5 pl-1.5 pr-4 text-[13px] font-bold text-navy">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-navy text-[12px] text-white">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                {user.name.split(" ")[0]}
+              </span>
+              <button
+                onClick={logout}
+                aria-label="Log out"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-navy-050 hover:text-navy"
+              >
+                <LogOut size={16} />
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="nav-link">Log In</Link>
+              <Magnetic>
+                <Link href="/signup" className="btn btn-accent !px-6 !py-2.5 !text-[13px]">
+                  Sign Up <ArrowRight size={15} />
+                </Link>
+              </Magnetic>
+            </>
+          )}
         </div>
 
         <button
@@ -109,9 +136,40 @@ export default function Header() {
                   </Link>
                 </motion.div>
               ))}
-              <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-accent mt-3 w-full">
-                Add Listing <ArrowRight size={16} />
-              </Link>
+              {user ? (
+                <>
+                  <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.36, duration: 0.35 }}>
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "block rounded-md px-3 py-3 text-[16px] font-semibold text-body",
+                        pathname.startsWith("/dashboard") && "bg-navy-050 text-navy"
+                      )}
+                    >
+                      Dashboard ({user.name.split(" ")[0]})
+                    </Link>
+                  </motion.div>
+                  <button
+                    onClick={() => {
+                      logout();
+                      setOpen(false);
+                    }}
+                    className="mt-1 flex w-full items-center gap-2 rounded-md px-3 py-3 text-left text-[16px] font-semibold text-body"
+                  >
+                    <LogOut size={17} /> Log Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" onClick={() => setOpen(false)} className="mt-2 block rounded-md px-3 py-3 text-[16px] font-semibold text-body">
+                    Log In
+                  </Link>
+                  <Link href="/signup" onClick={() => setOpen(false)} className="btn btn-accent mt-1 w-full">
+                    Sign Up <ArrowRight size={16} />
+                  </Link>
+                </>
+              )}
             </div>
           </motion.nav>
         )}

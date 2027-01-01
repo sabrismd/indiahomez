@@ -30,11 +30,16 @@ export default function Featured() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((p, i) => (
-            <PropertyCard key={p.id} p={p} index={i} />
+            <div key={p.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
+              <PropertyCard p={p} index={i} />
+            </div>
           ))}
         </div>
+        <p className="mt-1 text-center text-[11.5px] font-semibold uppercase tracking-[0.18em] text-muted sm:hidden">
+          Swipe to explore
+        </p>
       </div>
     </section>
   );

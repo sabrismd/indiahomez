@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Camera, Mail, MapPin, MessageCircle, Phone, UserRound, Globe } from "lucide-react";
+import { Mail, MapPin, Phone, UserRound } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
+import MapEmbed from "@/components/contact/MapEmbed";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/social/SocialIcons";
 import Reveal from "@/components/ui/Reveal";
 import { SITE } from "@/lib/site";
 
@@ -10,11 +12,29 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const info = [
-    { icon: MapPin, label: "Office", value: SITE.address, href: undefined },
-    { icon: UserRound, label: "Owner", value: SITE.owner, href: undefined },
+  const info: { icon: React.ComponentType<{ size?: number }>; label: string; value: React.ReactNode; href?: string }[] = [
+    {
+      icon: MapPin,
+      label: "Office",
+      value: (
+        <>
+          {SITE.addressLines.map((line) => (
+            <span key={line} className="block">{line}</span>
+          ))}
+          <span className="mt-0.5 block text-[13px] font-medium text-white/60">LM: {SITE.landmark}</span>
+        </>
+      ),
+    },
+    { icon: UserRound, label: "Owner", value: SITE.owner },
     { icon: Phone, label: "Phone", value: SITE.phone, href: SITE.phoneHref },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone.replace("+91 ", ""), href: SITE.whatsapp },
     { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+  ];
+
+  const socials = [
+    { icon: FacebookIcon, label: "Facebook", href: SITE.socials.facebook },
+    { icon: InstagramIcon, label: "Instagram", href: SITE.socials.instagram },
+    { icon: WhatsAppIcon, label: "WhatsApp", href: SITE.socials.whatsapp },
   ];
 
   return (
@@ -50,19 +70,37 @@ export default function ContactPage() {
                       <div>
                         <span className="text-[11px] uppercase tracking-[0.1em] text-white/55">{label}</span>
                         <b className="mt-0.5 block text-[15.5px]">
-                          {href ? <a href={href} className="transition hover:text-orange">{value}</a> : value}
+                          {href ? (
+                            <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="transition hover:text-orange">
+                              {value}
+                            </a>
+                          ) : (
+                            value
+                          )}
                         </b>
                       </div>
                     </li>
                   ))}
                   <li className="flex items-start gap-4 border-t border-white/10 py-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-orange">
-                      <MessageCircle size={19} />
+                      <WhatsAppIcon size={19} />
                     </div>
                     <div>
                       <span className="text-[11px] uppercase tracking-[0.1em] text-white/55">Follow us</span>
                       <b className="mt-0.5 flex items-center gap-3 text-[15.5px]">
-                        <Globe size={16} /> <Camera size={16} /> <MessageCircle size={16} /> Facebook · Instagram · WhatsApp
+                        {socials.map(({ icon: Icon, label, href }) => (
+                          <a
+                            key={label}
+                            href={href}
+                            target={href.startsWith("http") ? "_blank" : undefined}
+                            rel="noopener noreferrer"
+                            aria-label={label}
+                            className="transition hover:text-orange"
+                          >
+                            <Icon size={17} />
+                          </a>
+                        ))}
+                        <span className="font-semibold">Facebook · Instagram · WhatsApp</span>
                       </b>
                     </div>
                   </li>
@@ -86,6 +124,18 @@ export default function ContactPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="pb-24">
+        <div className="container-x">
+          <Reveal>
+            <div className="mb-8">
+              <span className="eyebrow">Visit Us</span>
+              <h2 className="section-title">Find us in Ramapuram, Chennai</h2>
+            </div>
+            <MapEmbed />
+          </Reveal>
         </div>
       </section>
     </>

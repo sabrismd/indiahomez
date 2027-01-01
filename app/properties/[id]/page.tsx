@@ -7,6 +7,10 @@ import { SITE } from "@/lib/site";
 import Gallery from "@/components/property/Gallery";
 import SaveButton from "@/components/property/SaveButton";
 import PropertyCard from "@/components/property/PropertyCard";
+import Walkthrough from "@/components/property/Walkthrough";
+import DayNightSlider from "@/components/property/DayNightSlider";
+import InventoryExplorer from "@/components/property/InventoryExplorer";
+import BookVisit from "@/components/property/BookVisit";
 import Reveal from "@/components/ui/Reveal";
 
 type Params = { params: Promise<{ id: string }> };
@@ -31,6 +35,8 @@ export default async function PropertyDetailPage({ params }: Params) {
   if (!p) notFound();
 
   const related = PROPERTIES.filter((x) => x.id !== p.id && x.type === p.type).slice(0, 3);
+  const roomNames = ["Living Room", "Kitchen & Dining", "Bedroom", "Exterior View"];
+  const rooms = p.gallery.map((img, i) => ({ name: roomNames[i] ?? `Space ${i + 1}`, img }));
   const specs = [
     { icon: BedDouble, value: p.bhk, label: "Configuration" },
     { icon: Ruler, value: p.area, label: "Built-up Area" },
@@ -48,6 +54,17 @@ export default async function PropertyDetailPage({ params }: Params) {
 
           <Reveal>
             <Gallery images={p.gallery} title={p.title} />
+          </Reveal>
+
+          <Reveal>
+            <div className="mb-4 mt-10 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="eyebrow">Experience</span>
+                <h2 className="font-serif text-[24px] font-semibold">From afternoon to night</h2>
+              </div>
+              <span className="text-[13px] text-muted">Drag the slider — see how this home feels at golden hour.</span>
+            </div>
+            <DayNightSlider img={p.img} alt={`${p.title} at different times of day`} />
           </Reveal>
 
           <div className="mt-10 grid gap-11 lg:grid-cols-[1fr_360px]">
@@ -99,6 +116,22 @@ export default async function PropertyDetailPage({ params }: Params) {
                   ))}
                 </div>
               </Reveal>
+
+              <Reveal>
+                <div className="mb-5 mt-10 border-b border-line pb-3">
+                  <h2 className="font-serif text-[22px]">Walk through it</h2>
+                </div>
+                <Walkthrough rooms={rooms} title={p.title} />
+              </Reveal>
+
+              <Reveal>
+                <div className="mb-5 mt-10 border-b border-line pb-3">
+                  <h2 className="font-serif text-[22px]">
+                    {p.type === "Plots" ? "Community layout" : p.type === "Apartments" ? "Floors & homes" : "Villa layout"}
+                  </h2>
+                </div>
+                <InventoryExplorer p={p} />
+              </Reveal>
             </div>
 
             <aside className="lg:sticky lg:top-[96px] lg:self-start">
@@ -114,7 +147,8 @@ export default async function PropertyDetailPage({ params }: Params) {
                       <li key={t} className="flex items-center gap-2.5"><Check size={15} className="shrink-0 text-orange" /> {t}</li>
                     ))}
                   </ul>
-                  <Link href="/contact" className="btn btn-accent w-full">Enquire Now</Link>
+                  <BookVisit propertyTitle={p.title} propertyId={p.id} />
+                  <Link href="/contact" className="btn btn-outline mt-2.5 w-full">Enquire Now</Link>
                   <div className="mt-2.5"><SaveButton id={p.id} block /></div>
                 </div>
               </Reveal>

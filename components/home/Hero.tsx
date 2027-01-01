@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Moon, Sun, Sunset } from "lucide-react";
 import SplitText from "@/components/ui/SplitText";
 import Counter from "@/components/ui/Counter";
 import SearchBar from "@/components/home/SearchBar";
@@ -18,6 +18,10 @@ const META = [
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const [hour, setHour] = useState(18); // 0 afternoon → 100 night
+  const day = hour / 100;
+  const sunsetOpacity = Math.sin(Math.min(day * 1.12, 1) * Math.PI) * 0.5;
+  const nightOpacity = Math.pow(Math.max(0, Math.min(1, (day - 0.52) / 0.48)), 1.5) * 0.72;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "24%"]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.18]);
@@ -36,6 +40,16 @@ export default function Hero() {
         className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"
       />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/40" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,150,40,.28),rgba(254,102,1,.14)_45%,rgba(0,28,102,.22))]"
+        style={{ opacity: sunsetOpacity }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,10,38,.92),rgba(0,28,102,.5)_55%,rgba(4,10,38,.7))]"
+        style={{ opacity: nightOpacity }}
+      />
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_15%,rgba(254,102,1,.22),transparent_55%)]"
@@ -99,6 +113,31 @@ export default function Hero() {
             </div>
           ))}
         </motion.div>
+      </motion.div>
+
+      {/* Day → night slider */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 1 }}
+        className="absolute bottom-6 right-5 z-10 hidden items-center gap-3 rounded-full border border-white/15 bg-white/10 px-5 py-3 text-white backdrop-blur-md md:flex lg:right-8"
+      >
+        <Sun size={16} className="shrink-0 text-[#ffb37d]" />
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={hour}
+          onChange={(e) => setHour(+e.target.value)}
+          aria-label="Time of day — afternoon to night"
+          className="w-32 cursor-pointer lg:w-40"
+          style={{ accentColor: "#FE6601" }}
+        />
+        <Sunset size={16} className="shrink-0 text-orange" />
+        <Moon size={16} className="shrink-0 text-[#9db8ff]" />
+        <span className="hidden text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 xl:block">
+          Pick your hour
+        </span>
       </motion.div>
 
       {/* Scroll cue */}

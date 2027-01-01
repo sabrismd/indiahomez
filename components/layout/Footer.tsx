@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Camera, Mail, MapPin, MessageCircle, Phone, Globe } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/social/SocialIcons";
 import { SITE } from "@/lib/site";
 
 const EXPLORE = [
@@ -14,33 +15,44 @@ const EXPLORE = [
 const COMPANY = [
   { href: "/about", label: "About IndiaHomez" },
   { href: "/#process", label: "How It Works" },
+  { href: "/partner", label: "For Business" },
   { href: "/contact", label: "Add a Listing" },
   { href: "/contact", label: "Contact Us" },
 ];
 
 export default function Footer() {
   const yr = new Date().getFullYear();
+  const socials = [
+    { icon: FacebookIcon, label: "Facebook", href: SITE.socials.facebook },
+    { icon: InstagramIcon, label: "Instagram", href: SITE.socials.instagram },
+    { icon: WhatsAppIcon, label: "WhatsApp", href: SITE.socials.whatsapp },
+  ];
+
   return (
     <footer className="relative overflow-hidden bg-[#0a0f24] pt-16 text-white/70">
       <div className="container-x">
         <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-12">
           <div>
-            <Link href="/" aria-label="IndiaHomez home">
-              <Image src={`${SITE.basePath}/images/logo.png`} alt="IndiaHomez" width={1307} height={300} className="h-10 w-auto brightness-0 invert" />
+            <Link href="/" aria-label="IndiaHomez home" className="inline-block">
+              <Image
+                src={`${SITE.basePath}/images/logo.png`}
+                alt="IndiaHomez"
+                width={1057}
+                height={847}
+                className="h-24 w-auto brightness-0 invert"
+              />
             </Link>
             <p className="mt-5 max-w-[320px] text-sm leading-relaxed">
               India&apos;s trusted destination to discover, buy, and sell premium residential
               properties. Verified listings, transparent dealings, and expert guidance.
             </p>
             <div className="mt-6 flex gap-3">
-              {[
-                { icon: Globe, label: "Facebook" },
-                { icon: Camera, label: "Instagram" },
-                { icon: MessageCircle, label: "WhatsApp" },
-              ].map(({ icon: Icon, label }) => (
+              {socials.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 transition hover:-translate-y-0.5 hover:bg-orange hover:text-white"
                 >
@@ -78,8 +90,11 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-orange" />
                 <div>
-                  <span className="block font-semibold text-white">{SITE.address}</span>
-                  Owner: {SITE.owner} · {SITE.name}
+                  {SITE.addressLines.map((line) => (
+                    <span key={line} className="block font-semibold text-white">{line}</span>
+                  ))}
+                  <span className="mt-1 block text-white/55">LM: {SITE.landmark}</span>
+                  <span className="mt-1 block">Owner: {SITE.owner} · {SITE.name}</span>
                 </div>
               </li>
               <li className="flex items-center gap-3">
