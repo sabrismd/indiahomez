@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Check, Headset, Home, Loader2, MessageSquare, PlusCircle, Send } from "lucide-react";
+import { Check, Headset, Home, Loader2, MessageCircle, MessageSquare, PlusCircle, Send } from "lucide-react";
 import { z } from "zod";
 import { SITE } from "@/lib/site";
+import { deliverEnquiry, whatsappEnquiryLink } from "@/lib/submitEnquiry";
 import { cn } from "@/lib/utils";
 
 const TYPES = [
@@ -38,8 +39,9 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [deliveredVia, setDeliveredVia] = useState<"email" | "local" | null>(null);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = schema.safeParse({ name, phone, email, type, message });
     if (!parsed.success) {
@@ -53,22 +55,22 @@ export default function ContactForm() {
     }
     setErrors({});
     setSending(true);
-    try {
-      const raw = localStorage.getItem("ihz_enquiries");
-      const list = raw ? JSON.parse(raw) : [];
-      list.push({ name, phone, email, type, message, at: Date.now() });
-      localStorage.setItem("ihz_enquiries", JSON.stringify(list));
-    } catch {
-      /* storage unavailable */
-    }
-    setTimeout(() => {
-      setSending(false);
-      setSent(true);
-    }, 900);
+    const via = await deliverEnquiry({
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      type,
+      message: message.trim(),
+      source: "contact",
+    });
+    setDeliveredVia(via);
+    setSending(false);
+    setSent(true);
   };
 
   const reset = () => {
     setSent(false);
+    setDeliveredVia(null);
     setName(""); setPhone(""); setEmail(""); setMessage(""); setType("enquire"); setErrors({});
   };
 
@@ -106,7 +108,17 @@ export default function ContactForm() {
           </a>
           .
         </p>
-        <button onClick={reset} className="btn btn-outline mt-7 !px-6 !py-3 !text-[13px]">
+        {deliveredVia === "local" && (
+          <a
+            href={whatsappEnquiryLink({ name, phone, message })}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-accent mt-6"
+          >
+            <MessageCircle size={16} /> Send via WhatsApp to confirm
+          </a>
+        )}
+        <button onClick={reset} className="btn btn-outline mt-6 !px-6 !py-3 !text-[13px]">
           Send another message
         </button>
       </motion.div>

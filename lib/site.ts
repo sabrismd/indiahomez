@@ -14,7 +14,7 @@ export const SITE = {
   domain: "indiahomez.com",
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
   socials: {
-    facebook: "#",
+    facebook: "https://www.facebook.com/profile.php?id=61598363606438",
     instagram:
       "https://www.instagram.com/indiahomez.com_chennai?utm_source=ig_web_button_share_sheet",
     whatsapp: "https://wa.me/919600082706",

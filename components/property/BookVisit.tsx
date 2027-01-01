@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarCheck, X } from "lucide-react";
+import { CalendarCheck, MessageCircle, X } from "lucide-react";
 import { useToast } from "@astryxdesign/core/Toast";
+import { deliverEnquiry, whatsappEnquiryLink } from "@/lib/submitEnquiry";
 import { cn } from "@/lib/utils";
 
 const SLOTS = ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "5:30 PM"];
-const KEY = "ihz_visits";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function BookVisit({ propertyTitle, propertyId }: { propertyTitle: string; propertyId: number }) {
@@ -24,22 +24,25 @@ export default function BookVisit({ propertyTitle, propertyId }: { propertyTitle
 
   const today = new Date().toISOString().slice(0, 10);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (name.trim().length < 2) return setError("Please enter your name.");
     if (!/^[+]?[\d\s-]{8,16}$/.test(phone)) return setError("Enter a valid phone number.");
     if (!date) return setError("Pick a visit date.");
     setError("");
-    try {
-      const raw = localStorage.getItem(KEY);
-      const visits = raw ? JSON.parse(raw) : [];
-      visits.push({ propertyId, propertyTitle, name: name.trim(), phone: phone.trim(), date, slot, at: Date.now() });
-      localStorage.setItem(KEY, JSON.stringify(visits));
-    } catch {
-      /* storage unavailable */
-    }
+    const via = await deliverEnquiry({
+      name: name.trim(),
+      phone: phone.trim(),
+      email: "",
+      source: "visit",
+      property: propertyTitle,
+      message: `Site visit on ${date} at ${slot}`,
+    });
     showToast({
-      body: `Visit booked for ${propertyTitle} on ${date} at ${slot}. Our advisor will call you to confirm.`,
+      body:
+        via === "email"
+          ? `Visit booked for ${propertyTitle} on ${date} at ${slot}. Our advisor will call you to confirm.`
+          : `Request noted for ${propertyTitle} on ${date} at ${slot}. Tap WhatsApp below to confirm instantly.`,
       type: "info",
     });
     setOpen(false);
@@ -120,6 +123,19 @@ export default function BookVisit({ propertyTitle, propertyId }: { propertyTitle
                 <button type="submit" className="btn btn-accent w-full">
                   <CalendarCheck size={16} /> Confirm Visit Request
                 </button>
+                <a
+                  href={whatsappEnquiryLink({
+                    name: name.trim() || "there",
+                    phone: phone.trim() || "-",
+                    property: propertyTitle,
+                    message: `I booked a site visit on ${date} at ${slot}.`,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 text-center text-[12.5px] font-bold text-navy underline decoration-orange decoration-2 underline-offset-4"
+                >
+                  <MessageCircle size={14} /> or confirm instantly on WhatsApp
+                </a>
                 <p className="text-center text-[11.5px] text-muted">
                   Preview booking — our team confirms your visit on call.
                 </p>
