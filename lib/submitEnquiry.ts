@@ -13,14 +13,35 @@ export type EnquiryPayload = {
 /**
  * Delivers a form submission to the IndiaHomez inbox — free, no backend.
  *
- * Primary channel: FormSubmit.co AJAX endpoint, which emails submissions
- * to SITE.email. First-ever submission triggers a one-time activation
- * email to that inbox — click "Activate Form" once and it works forever.
- *
- * Fallback: the enquiry is always kept in localStorage on the visitor's
- * device and the UI offers a prefilled WhatsApp message, so nothing is
- * lost before activation (or if the network fails).
+ * Channels, in order:
+ *  1. Web3Forms (preferred) — set NEXT_PUBLIC_WEB3FORMS_KEY to the free
+ *     access key for sales.indiahomez@gmail.com (get one at web3forms.com;
+ *     submissions also appear in the Web3Forms dashboard).
+ *  2. FormSubmit.co AJAX — kept as a secondary attempt (free, but its
+ *     domain frequently fails to resolve, so it often falls through).
+ *  3. Local backup + prefilled WhatsApp message in the UI — nothing is
+ *     ever lost, the visitor can confirm instantly on WhatsApp.
  */
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
+async function postJson(url: string, body: unknown, timeoutMs = 10000): Promise<boolean> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+    return res.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function deliverEnquiry(payload: EnquiryPayload): Promise<"email" | "local"> {
   const key = payload.source === "visit" ? "ihz_visits" : "ihz_enquiries";
   try {
@@ -29,31 +50,41 @@ export async function deliverEnquiry(payload: EnquiryPayload): Promise<"email" |
     list.push({ ...payload, at: Date.now() });
     localStorage.setItem(key, JSON.stringify(list));
   } catch {
-    /* storage unavailable — email channel below still applies */
+    /* storage unavailable — network channels below still apply */
   }
 
-  try {
-    const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        name: payload.name,
-        phone: payload.phone,
-        email: payload.email,
-        enquiry_type: payload.type ?? (payload.source === "visit" ? "Site Visit" : "General"),
-        property: payload.property ?? "-",
-        message: payload.message,
-        _subject: `IndiaHomez ${payload.source === "visit" ? "Site Visit" : "Enquiry"} — ${payload.name}`,
-        _template: "table",
-      }),
+  const subject = `IndiaHomez ${payload.source === "visit" ? "Site Visit" : "Enquiry"} — ${payload.name}`;
+
+  // 1) Web3Forms (reliable, dashboard-backed)
+  if (WEB3FORMS_KEY) {
+    const ok = await postJson("https://api.web3forms.com/submit", {
+      access_key: WEB3FORMS_KEY,
+      name: payload.name,
+      phone: payload.phone,
+      email: payload.email || SITE.email,
+      enquiry_type: payload.type ?? (payload.source === "visit" ? "Site Visit" : "General"),
+      property: payload.property ?? "-",
+      message: payload.message,
+      subject,
+      botcheck: "",
     });
-    if (res.ok) return "email";
-  } catch {
-    /* fall through to local + WhatsApp fallback */
+    if (ok) return "email";
   }
+
+  // 2) FormSubmit.co (secondary — domain often unreachable, falls through fast)
+  const okFormsubmit = await postJson(`https://formsubmit.co/ajax/${SITE.email}`, {
+    name: payload.name,
+    phone: payload.phone,
+    email: payload.email,
+    enquiry_type: payload.type ?? (payload.source === "visit" ? "Site Visit" : "General"),
+    property: payload.property ?? "-",
+    message: payload.message,
+    _subject: subject,
+    _template: "table",
+  });
+  if (okFormsubmit) return "email";
+
+  // 3) Local backup only — UI offers prefilled WhatsApp confirmation
   return "local";
 }
 
