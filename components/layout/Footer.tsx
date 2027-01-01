@@ -15,7 +15,6 @@ const EXPLORE = [
 const COMPANY = [
   { href: "/about", label: "About IndiaHomez" },
   { href: "/#process", label: "How It Works" },
-  { href: "/partner", label: "For Business" },
   { href: "/contact", label: "Add a Listing" },
   { href: "/contact", label: "Contact Us" },
 ];
@@ -33,13 +32,13 @@ export default function Footer() {
       <div className="container-x">
         <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-12">
           <div>
-            <Link href="/" aria-label="IndiaHomez home" className="inline-block">
+            <Link href="/" aria-label="IndiaHomez home" className="inline-block rounded-2xl bg-white p-3 shadow-sm">
               <Image
                 src={`${SITE.basePath}/images/logo.png`}
                 alt="IndiaHomez"
-                width={1057}
-                height={847}
-                className="h-24 w-auto brightness-0 invert"
+                width={1061}
+                height={851}
+                className="h-24 w-auto"
               />
             </Link>
             <p className="mt-5 max-w-[320px] text-sm leading-relaxed">
@@ -94,7 +93,6 @@ export default function Footer() {
                     <span key={line} className="block font-semibold text-white">{line}</span>
                   ))}
                   <span className="mt-1 block text-white/55">LM: {SITE.landmark}</span>
-                  <span className="mt-1 block">Owner: {SITE.owner} · {SITE.name}</span>
                 </div>
               </li>
               <li className="flex items-center gap-3">
@@ -110,7 +108,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 py-6 text-[13px]">
-          <span>© {yr} {SITE.name} · {SITE.owner}. All rights reserved.</span>
+          <span>© {yr} {SITE.name}. All rights reserved.</span>
           <span className="flex gap-4">
             <a href="#" className="transition hover:text-orange">Privacy Policy</a>
             <a href="#" className="transition hover:text-orange">Terms of Use</a>

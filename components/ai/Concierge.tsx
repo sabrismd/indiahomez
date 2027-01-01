@@ -82,7 +82,7 @@ function brain(raw: string): Msg {
   if (/^(hi|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(t)) {
     return {
       role: "bot",
-      text: `Hello! I'm the IndiaHomez assistant. I can find homes for you, estimate an EMI, or connect you with ${SITE.owner}. What are you looking for today?`,
+      text: `Hello! I'm the IndiaHomez assistant. I can find homes for you, estimate an EMI, or connect you with our team. What are you looking for today?`,
     };
   }
 
@@ -108,7 +108,7 @@ function brain(raw: string): Msg {
   if (/(contact|phone|call|whatsapp|email|address|office|reach|number)/.test(t)) {
     return {
       role: "bot",
-      text: `Reach us at ${SITE.phone} (call or WhatsApp), ${SITE.email}, or visit us at ${SITE.addressLines.join(" ")} — LM: ${SITE.landmark}. We're happy to help, ${SITE.owner} personally oversees every enquiry.`,
+      text: `Reach us at ${SITE.phone} (call or WhatsApp) or ${SITE.email}, or visit us at ${SITE.addressLines.join(" ")} — LM: ${SITE.landmark}. An advisor responds within 24 hours.`,
       cta: { label: "Open Contact Page", href: "/contact" },
     };
   }
@@ -116,8 +116,8 @@ function brain(raw: string): Msg {
   if (/(partner|agent|builder|business|sell my|list my|b2b)/.test(t)) {
     return {
       role: "bot",
-      text: "Builders, agents and sellers can join the IndiaHomez partner platform — verified listings, lead management and a business dashboard. Partner accounts are open now ahead of the full launch.",
-      cta: { label: "Explore For Business", href: "/partner" },
+      text: "Thinking of selling or listing a property with IndiaHomez? Share your property details with our team and we'll reach thousands of genuine buyers.",
+      cta: { label: "Talk to Our Team", href: "/contact" },
     };
   }
 
@@ -144,7 +144,7 @@ function brain(raw: string): Msg {
 
   return {
     role: "bot",
-    text: `I can help you find verified homes in Chennai & Coimbatore, estimate EMIs, book a site visit, or connect you with ${SITE.owner} at ${SITE.phone}. Try: "2 BHK in Chennai under ₹1 Cr" or "EMI for 80 Lac".`,
+    text: `I can help you find verified homes in Chennai & Coimbatore, estimate EMIs, book a site visit, or connect you with our team at ${SITE.phone}. Try: "2 BHK in Chennai under ₹1 Cr" or "EMI for 80 Lac".`,
   };
 }
 
@@ -313,7 +313,7 @@ export default function Concierge() {
                 </button>
               </form>
               <p className="mt-2 text-center text-[10.5px] text-muted">
-                Assistant searches live listings · Wider AI search arrives with the partner platform
+                Assistant searches live listings on this site
               </p>
             </div>
           </motion.section>

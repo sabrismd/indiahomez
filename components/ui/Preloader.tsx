@@ -17,8 +17,15 @@ export default function Preloader() {
     }
     document.body.style.overflow = "hidden";
     const t = setTimeout(() => setDone(true), 1050);
+    // Hard fallback: never trap the page behind the preloader, even if
+    // animation frames are throttled (background tab, battery saver).
+    const hard = setTimeout(() => {
+      setGone(true);
+      document.body.style.overflow = "";
+    }, 2100);
     return () => {
       clearTimeout(t);
+      clearTimeout(hard);
       document.body.style.overflow = "";
     };
   }, [reduce]);

@@ -35,7 +35,7 @@ export default async function PropertyDetailPage({ params }: Params) {
   if (!p) notFound();
 
   const related = PROPERTIES.filter((x) => x.id !== p.id && x.type === p.type).slice(0, 3);
-  const roomNames = ["Living Room", "Kitchen & Dining", "Bedroom", "Exterior View"];
+  const roomNames = ["Exterior View", "Living Room", "Kitchen & Dining", "Bedroom", "Amenities", "Location View"];
   const rooms = p.gallery.map((img, i) => ({ name: roomNames[i] ?? `Space ${i + 1}`, img }));
   const specs = [
     { icon: BedDouble, value: p.bhk, label: "Configuration" },

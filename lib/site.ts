@@ -1,7 +1,6 @@
 export const SITE = {
   name: "IndiaHomez",
   tagline: "Premium Living",
-  owner: "Abdul",
   phone: "+91 96000 82706",
   phoneHref: "tel:+919600082706",
   whatsapp: "https://wa.me/919600082706",

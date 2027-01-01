@@ -34,6 +34,7 @@ function RadioGroup({
             <input
               type="radio"
               name={name}
+              value={o.value}
               checked={value === o.value}
               onChange={() => onChange(o.value)}
               className="h-4 w-4 accent-[var(--color-navy)]"

@@ -121,7 +121,7 @@ export default function BookVisit({ propertyTitle, propertyId }: { propertyTitle
                   <CalendarCheck size={16} /> Confirm Visit Request
                 </button>
                 <p className="text-center text-[11.5px] text-muted">
-                  Preview booking — our team confirms on call. Live scheduling arrives with the partner platform.
+                  Preview booking — our team confirms your visit on call.
                 </p>
               </form>
             </motion.div>

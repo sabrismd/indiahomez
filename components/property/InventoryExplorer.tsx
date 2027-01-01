@@ -218,7 +218,7 @@ function UnitDetail({ unit, p, heading }: { unit: Unit; p: Property; heading: st
           </Link>
         )}
         <p className="mt-3 text-center text-[11.5px] text-muted">
-          Live availability syncs here when the partner platform launches.
+          Availability shown is indicative — please confirm with our team.
         </p>
       </div>
     </div>

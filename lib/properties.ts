@@ -23,6 +23,8 @@ export type Property = {
   agentRole: string;
 };
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const PROPERTIES: Property[] = [
   {
     id: 1, title: "Casagrand Ventra", type: "Apartments", tag: "Featured",
@@ -53,8 +55,17 @@ export const PROPERTIES: Property[] = [
     location: "Porur, Chennai", city: "Chennai",
     price: "₹1.51 Cr", rate: "₹5,996/sqft", bhk: "3 & 4 BHK",
     area: "2,518 sqft", builder: "Casagrand Builder",
-    img: "https://images.unsplash.com/photo-1600585154526-990dced4b0c3?auto=format&fit=crop&w=1200&q=80",
-    gallery: ["https://images.unsplash.com/photo-1600585154526-990dced4b0c3?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80"],
+    img: `${BP}/images/properties/casagrand-osaka/facade.jpg`,
+    gallery: [
+      `${BP}/images/properties/casagrand-osaka/facade.jpg`,
+      `${BP}/images/properties/casagrand-osaka/osaka3.jpg`,
+      `${BP}/images/properties/casagrand-osaka/osaka8.jpg`,
+      `${BP}/images/properties/casagrand-osaka/osaka12.jpg`,
+      `${BP}/images/properties/casagrand-osaka/pool.jpg`,
+      `${BP}/images/properties/casagrand-osaka/aerial.jpg`,
+      `${BP}/images/properties/casagrand-osaka/indoor.jpg`,
+      `${BP}/images/properties/casagrand-osaka/banquet.jpg`,
+    ],
     featured: true, status: "Ready to Move",
     desc: "Japanese-inspired luxury apartments in Porur, Chennai. Embrace zen-inspired living with refined interiors and premium amenities.",
     amenities: ["Swimming Pool", "Gymnasium", "Club House", "Landscaped Garden", "Power Backup", "24/7 Security", "Jogging Track", "Meditation Zone"],

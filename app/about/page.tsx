@@ -74,7 +74,7 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="mb-4 text-body">
-                  Founded by {SITE.owner} and headquartered in {SITE.addressLines.join(" ")}, IndiaHomez has been on
+                  Headquartered in {SITE.addressLines.join(" ")}, IndiaHomez has been on
                   a mission since 2018 to bring transparency and trust to every step of the property
                   journey. We handpick listings from vetted developers, show you the full picture
                   upfront, and connect you with experts who genuinely know the local market.

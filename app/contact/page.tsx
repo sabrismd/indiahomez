@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone, UserRound } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
 import MapEmbed from "@/components/contact/MapEmbed";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/social/SocialIcons";
@@ -25,7 +25,6 @@ export default function ContactPage() {
         </>
       ),
     },
-    { icon: UserRound, label: "Owner", value: SITE.owner },
     { icon: Phone, label: "Phone", value: SITE.phone, href: SITE.phoneHref },
     { icon: WhatsAppIcon, label: "WhatsApp", value: SITE.phone.replace("+91 ", ""), href: SITE.whatsapp },
     { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
@@ -107,7 +106,7 @@ export default function ContactPage() {
                 </ul>
 
                 <div className="mt-8 rounded-lg bg-white/5 p-5 text-[13.5px] text-white/70">
-                  Prefer to call? Reach {SITE.owner} directly at{" "}
+                  Prefer to call? Talk to our team at{" "}
                   <a href={SITE.phoneHref} className="font-bold text-white underline decoration-orange underline-offset-4">
                     {SITE.phone}
                   </a>
